@@ -1,5 +1,16 @@
-// Fonte única dos projetos. Execute npm run generate:projects após editar.
+// Fonte única dos projetos. Execute npm run validate após editar.
 window.portfolioProjects = [
+  {
+    title: "WinGet Toolkit",
+    category: "Projeto publicado",
+    year: "2026",
+    summary: "Gerador de instaladores para Windows em lote com suporte ao catálogo completo do winget (16 mil pacotes), busca com ícones em WebP, instalador nativo em Go sem console e testes automatizados (JS + Go).",
+    image: "lib/img/hero-winget.jpg",
+    imageAlt: "Interface do WinGet Toolkit mostrando categorias e seleção de aplicativos",
+    url: "projeto-winget-toolkit.html",
+    cta: "Conhecer o projeto",
+    tags: ["JavaScript", "Go", "WinGet", "GitHub Actions", "Playwright"]
+  },
   {
     title: "Portfólio profissional",
     category: "Projeto publicado",
