@@ -2,7 +2,7 @@
   "name": "portifolio-caiomartin",
   "version": "1.0.0",
   "private": true,
-  "description": "Portf\u00f3lio est\u00e1tico com publica\u00e7\u00e3o automatizada e testes de interface.",
+  "description": "Portfólio estático com publicação automatizada e testes de interface.",
   "scripts": {
     "serve": "http-server . -a 127.0.0.1 -p 4173 -c-1",
     "validate": "node --check script.js && node --check theme.js && node --check projects.js && node scripts/validate-site.mjs",
@@ -17,7 +17,7 @@
   },
   "devDependencies": {
     "axe-core": "^4.14.0",
-    "cypress": "^16.1.1",
+    "cypress": "^16.5.1",
     "http-server": "^14.1.1"
   },
   "engines": {
