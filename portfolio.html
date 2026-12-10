@@ -29,7 +29,7 @@
 <body>
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 
-  <div class="topbar">
+  <aside class="topbar" aria-label="Contatos rápidos">
     <div class="container topbar__inner">
       <span><i class="bi bi-stars" aria-hidden="true"></i> Infraestrutura, cloud e segurança</span>
       <div class="topbar__links">
@@ -37,11 +37,11 @@
         <a href="https://www.linkedin.com/in/caio-martin-do-nascimento/" target="_blank" rel="noopener"><i class="bi bi-linkedin" aria-hidden="true"></i> LinkedIn</a>
       </div>
     </div>
-  </div>
+  </aside>
 
   <header class="site-header" id="topo">
     <nav class="container nav" aria-label="Navegação principal">
-      <a class="brand" href="index.html" aria-label="Caio Martin do Nascimento - início">
+      <a class="brand" href="index.html" aria-label="Caio Martin, Analista de Cloud e Segurança: página inicial">
         <span class="brand__monogram" aria-hidden="true"><svg class="brand__symbol" viewBox="0 0 76 40" focusable="false"><use href="lib/img/brand-symbol.svg#monogram"></use></svg></span><span class="brand__text">
           <strong>Caio Martin</strong>
           <small>Analista de Cloud e Segurança</small>
@@ -93,8 +93,18 @@
           </button>
           <div class="carousel__viewport">
             <div class="carousel__track" data-carousel-track><!-- projects:carousel:start -->
+<article class="carousel-slide" aria-label="WinGet Toolkit" data-carousel-slide>
+  <img class="carousel-slide__media" src="lib/img/winget-home.jpg" width="1600" height="1068" alt="Página inicial do WinGet Toolkit com a busca, as categorias e os programas recomendados" loading="lazy" decoding="async">
+  <div class="carousel-slide__body">
+    <div class="carousel-slide__meta"><span>Projeto publicado</span><span>2026</span></div>
+    <h3>WinGet Toolkit</h3>
+    <p>Site que monta o instalador dos programas de um PC novo: a pessoa marca os apps e baixa um .exe, .bat, PowerShell ou arquivo do winget. São 81 programas testados em VM, busca nos 16,8 mil pacotes do winget e um instalador em Go com janela de progresso.</p>
+    <ul class="carousel-slide__tags"><li>JavaScript</li><li>Go</li><li>winget</li><li>GitHub Actions</li></ul>
+    <a class="btn btn--primary" href="projeto-winget-toolkit.html">Conhecer o projeto <i class="bi bi-arrow-right-short" aria-hidden="true"></i></a>
+  </div>
+</article>
 <article class="carousel-slide" aria-label="Portfólio profissional" data-carousel-slide>
-  <img class="carousel-slide__media" src="lib/img/hero-home.jpg" width="1600" height="1068" alt="Imagem ilustrativa de uma sala de servidores usada na identidade visual do portfólio" loading="lazy" decoding="async">
+  <img class="carousel-slide__media" src="lib/img/portfolio-home.jpg" width="1600" height="1068" alt="Página inicial do portfólio com a apresentação profissional, os botões de contato e a imagem de uma sala de servidores" loading="lazy" decoding="async">
   <div class="carousel-slide__body">
     <div class="carousel-slide__meta"><span>Projeto publicado</span><span>2026</span></div>
     <h3>Portfólio profissional</h3>
@@ -151,7 +161,17 @@
         </div>
         <div class="posts-grid" data-project-posts><!-- projects:posts:start -->
 <article class="post-card">
-  <img class="post-card__image" src="lib/img/hero-home.jpg" width="1600" height="1068" alt="Imagem ilustrativa de uma sala de servidores usada na identidade visual do portfólio" loading="lazy" decoding="async">
+  <img class="post-card__image" src="lib/img/winget-home.jpg" width="1600" height="1068" alt="Página inicial do WinGet Toolkit com a busca, as categorias e os programas recomendados" loading="lazy" decoding="async">
+  <div class="post-card__body">
+    <div class="post-card__meta"><span>Projeto publicado</span><span>2026</span></div>
+    <h3>WinGet Toolkit</h3>
+    <p>Site que monta o instalador dos programas de um PC novo: a pessoa marca os apps e baixa um .exe, .bat, PowerShell ou arquivo do winget. São 81 programas testados em VM, busca nos 16,8 mil pacotes do winget e um instalador em Go com janela de progresso.</p>
+    <ul class="post-card__tags"><li>JavaScript</li><li>Go</li><li>winget</li><li>GitHub Actions</li></ul>
+    <a class="btn btn--outline" href="projeto-winget-toolkit.html">Conhecer o projeto <i class="bi bi-arrow-right-short" aria-hidden="true"></i></a>
+  </div>
+</article>
+<article class="post-card">
+  <img class="post-card__image" src="lib/img/portfolio-home.jpg" width="1600" height="1068" alt="Página inicial do portfólio com a apresentação profissional, os botões de contato e a imagem de uma sala de servidores" loading="lazy" decoding="async">
   <div class="post-card__body">
     <div class="post-card__meta"><span>Projeto publicado</span><span>2026</span></div>
     <h3>Portfólio profissional</h3>
@@ -212,7 +232,7 @@
   <footer class="footer">
     <div class="container footer__top">
       <div class="footer__brand">
-        <a class="brand" href="index.html" aria-label="Caio Martin do Nascimento - início">
+        <a class="brand" href="index.html" aria-label="Caio Martin, Analista de Cloud e Segurança: página inicial">
 
           <span class="brand__monogram" aria-hidden="true"><svg class="brand__symbol" viewBox="0 0 76 40" focusable="false"><use href="lib/img/brand-symbol.svg#monogram"></use></svg></span><span class="brand__text">
             <strong>Caio Martin</strong>
