@@ -1,23 +1,23 @@
-// Fonte única dos projetos. Execute npm run validate após editar.
+// Fonte única dos projetos. Execute npm run generate:projects após editar.
 window.portfolioProjects = [
   {
     title: "WinGet Toolkit",
     category: "Projeto publicado",
     year: "2026",
-    summary: "Gerador de instaladores para Windows em lote com suporte ao catálogo completo do winget (16 mil pacotes), busca com ícones em WebP, instalador nativo em Go sem console e testes automatizados (JS + Go).",
-    image: "lib/img/hero-winget.jpg",
-    imageAlt: "Interface do WinGet Toolkit mostrando categorias e seleção de aplicativos",
+    summary: "Site que monta o instalador dos programas de um PC novo: a pessoa marca os apps e baixa um .exe, .bat, PowerShell ou arquivo do winget. São 81 programas testados em VM, busca nos 16,8 mil pacotes do winget e um instalador em Go com janela de progresso.",
+    image: "lib/img/winget-home.jpg",
+    imageAlt: "Página inicial do WinGet Toolkit com a busca, as categorias e os programas recomendados",
     url: "projeto-winget-toolkit.html",
     cta: "Conhecer o projeto",
-    tags: ["JavaScript", "Go", "WinGet", "GitHub Actions", "Playwright"]
+    tags: ["JavaScript", "Go", "winget", "GitHub Actions"]
   },
   {
     title: "Portfólio profissional",
     category: "Projeto publicado",
     year: "2026",
     summary: "Site estático com identidade própria, navegação responsiva, tema claro e escuro, formulário de contato e publicação automatizada no GitHub Pages.",
-    image: "lib/img/hero-home.jpg",
-    imageAlt: "Imagem ilustrativa de uma sala de servidores usada na identidade visual do portfólio",
+    image: "lib/img/portfolio-home.jpg",
+    imageAlt: "Página inicial do portfólio com a apresentação profissional, os botões de contato e a imagem de uma sala de servidores",
     url: "projeto-portfolio.html",
     cta: "Conhecer o projeto",
     tags: ["HTML", "CSS", "JavaScript", "GitHub Actions"]
