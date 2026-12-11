@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projeto: WinGet Toolkit | Caio Martin</title>
+  <meta name="description" content="Estudo de caso do WinGet Toolkit: site que gera instaladores de programas para Windows com o winget, instalador em Go, testes em VM e publicação no GitHub Pages.">
+  <meta name="author" content="Caio Martin do Nascimento">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" type="image/png" href="lib/img/favicon.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="canonical" href="https://caiomartin.dev/projeto-winget-toolkit.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://caiomartin.dev/projeto-winget-toolkit.html">
+  <meta property="og:title" content="Projeto: WinGet Toolkit | Caio Martin">
+  <meta property="og:description" content="Como o WinGet Toolkit monta instaladores de programas para Windows: arquitetura, testes e publicação.">
+  <meta property="og:image" content="https://caiomartin.dev/lib/img/winget-home.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="theme.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <aside class="topbar" aria-label="Contatos rápidos">
+    <div class="container topbar__inner">
+      <span><i class="bi bi-stars" aria-hidden="true"></i> Infraestrutura, cloud e segurança</span>
+      <div class="topbar__links">
+        <a href="mailto:caio.m.nascimento@outlook.com"><i class="bi bi-envelope" aria-hidden="true"></i> caio.m.nascimento@outlook.com</a>
+        <a href="https://www.linkedin.com/in/caio-martin-do-nascimento/" target="_blank" rel="noopener"><i class="bi bi-linkedin" aria-hidden="true"></i> LinkedIn</a>
+      </div>
+    </div>
+  </aside>
+
+  <header class="site-header" id="topo">
+    <nav class="container nav" aria-label="Navegação principal">
+      <a class="brand" href="index.html" aria-label="Caio Martin, Analista de Cloud e Segurança: página inicial">
+        <span class="brand__monogram" aria-hidden="true"><svg class="brand__symbol" viewBox="0 0 76 40" focusable="false"><use href="lib/img/brand-symbol.svg#monogram"></use></svg></span><span class="brand__text">
+          <strong>Caio Martin</strong>
+          <small>Analista de Cloud e Segurança</small>
+        </span>
+      </a>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Ativar tema escuro" title="Ativar tema escuro">
+        <i class="bi bi-moon-stars-fill" aria-hidden="true" data-theme-icon></i>
+      </button>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
+
+      <div class="nav__menu" id="menu">
+        <a href="index.html#sobre">Sobre</a>
+        <a href="index.html#competencias">Competências</a>
+        <a href="portfolio.html" aria-current="page">Portfólio</a>
+        <a class="btn btn--small" href="contato.html"><i class="bi bi-send" aria-hidden="true"></i> Contato</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <section class="page-hero" aria-labelledby="case-title">
+      <div class="container page-hero__content">
+        <nav class="breadcrumbs" aria-label="Caminho"><a href="index.html">Início</a><i class="bi bi-chevron-right" aria-hidden="true"></i><a href="portfolio.html">Portfólio</a><i class="bi bi-chevron-right" aria-hidden="true"></i><span>WinGet Toolkit</span></nav>
+        <span class="eyebrow eyebrow--light">Projeto publicado / 2026</span>
+        <h1 id="case-title">WinGet Toolkit.<br>O PC novo pronto em um clique.</h1>
+        <p>Um site que monta o instalador dos programas de um computador Windows. A pessoa marca o que quer, baixa um arquivo e os programas são instalados pelo winget, o gerenciador de pacotes da Microsoft.</p>
+        <div class="hero__actions case-hero__actions"><a class="btn btn--primary" href="https://winget.caiomartin.dev/" target="_blank" rel="noopener">Abrir o site <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a><a class="btn btn--outline btn--on-dark" href="https://github.com/Caio-Martin/Automate_winget_deploy" target="_blank" rel="noopener">Ver o código <i class="bi bi-github" aria-hidden="true"></i></a></div>
+      </div>
+    </section>
+    <section class="section case-cover">
+      <div class="container">
+        <figure class="case-figure case-figure--wide">
+          <img src="lib/img/winget-home.jpg" width="1200" height="801" alt="Página inicial do WinGet Toolkit: campo de busca, abas de categorias, oito programas recomendados e pacotes prontos" decoding="async">
+          <figcaption>Página inicial: busca, categorias, programas recomendados e pacotes prontos.</figcaption>
+        </figure>
+        <ul class="case-facts" aria-label="Números do projeto">
+          <li><strong>81</strong><span>programas testados em uma VM com Windows 11</span></li>
+          <li><strong>16,8 mil</strong><span>pacotes do winget na busca</span></li>
+          <li><strong>5</strong><span>formatos: .exe, .bat, PowerShell, arquivo do winget e comando</span></li>
+          <li><strong>160 + 18</strong><span>testes automatizados em JavaScript e em Go</span></li>
+        </ul>
+      </div>
+    </section>
+    <section class="section section--soft">
+      <div class="container two-column">
+        <div class="section__intro"><span class="eyebrow">01 / Contexto</span><h2>Formatar um PC não devia levar uma tarde.</h2></div>
+        <div class="section__body"><p>Depois de formatar um computador, é preciso baixar e instalar cada programa, um site por vez, clicando em “Avançar” em cada instalador. O winget já instala tudo pela linha de comando, mas exige saber o ID exato de cada pacote e abrir um terminal como administrador.</p><p>O WinGet Toolkit junta as duas coisas: a pessoa escolhe os programas numa página, como numa loja, e baixa um arquivo que faz a instalação sozinho. Não há cadastro nem servidor: tudo é montado no navegador.</p></div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container two-column">
+        <div class="section__intro"><span class="eyebrow">02 / Como funciona</span><h2>Marcar, baixar e deixar instalando.</h2></div>
+        <div class="section__body"><ul class="case-list"><li><strong>Catálogo testado:</strong> 81 programas em 8 categorias, incluindo os da Receita Federal, e 8 pacotes prontos (escritório, desenvolvimento, TI). Cada ID entra no catálogo só depois de instalado de verdade numa VM com Windows 11.</li><li><strong>Catálogo completo:</strong> a cada publicação, um script lê o mesmo índice que o winget baixa da Microsoft e gera a busca com os 16,8 mil pacotes. Os mil mais usados aparecem com ícone e fabricante.</li><li><strong>Cinco formatos:</strong> instalador .exe, .bat, script PowerShell, arquivo de importação do winget e o comando pronto para colar. Também há modo de atualização e agendamento semanal.</li><li><strong>Link da seleção:</strong> a lista escolhida vira um endereço curto para compartilhar ou repetir em outro PC.</li></ul></div>
+      </div>
+    </section>
+    <section class="section section--soft">
+      <div class="container case-gallery">
+        <figure class="case-figure">
+          <img src="lib/img/winget-busca.jpg" width="1200" height="801" alt="Busca por microsoft no WinGet Toolkit mostrando pacotes do catálogo completo do winget, cada um com ícone, nome e fabricante" loading="lazy" decoding="async">
+          <figcaption>Busca no catálogo completo: pacotes de fora da lista testada aparecem separados e com aviso.</figcaption>
+        </figure>
+        <figure class="case-figure">
+          <img src="lib/img/winget-instalar.jpg" width="1200" height="801" alt="Tela de instalação do WinGet Toolkit com as abas Instalador .exe, Batch, PowerShell, Winget Import e Comando" loading="lazy" decoding="async">
+          <figcaption>Tela de instalação: o mesmo pedido em cinco formatos, com o SHA-256 do .exe publicado.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container two-column">
+        <div class="section__intro"><span class="eyebrow">03 / Instalador</span><h2>Um .exe em Go, sem tela preta.</h2></div>
+        <div class="section__body"><p>O .exe é o mesmo arquivo para todo mundo: a lista de programas vai no próprio nome do arquivo. Ao abrir, ele pede permissão de administrador, mostra uma janela de progresso nativa do Windows e, no fim, um resumo do que foi instalado, sem abrir o console.</p><figure class="case-figure case-figure--small"><img src="lib/img/winget-exe-progresso.jpg" width="580" height="250" alt="Janela do WinGet Toolkit no Windows 11 com o texto Instalando 1 de 3, o programa Obsidian e uma barra de progresso" loading="lazy" decoding="async"><figcaption>Janela de progresso durante um teste na VM com Windows 11.</figcaption></figure><div class="pill-list"><span>Go</span><span>API do Windows</span><span>go-winres</span><span>SHA-256</span></div></div>
+      </div>
+    </section>
+    <section class="section section--soft">
+      <div class="container two-column">
+        <div class="section__intro"><span class="eyebrow">04 / Qualidade e segurança</span><h2>Testado antes de publicar.</h2></div>
+        <div class="section__body"><ul class="case-list"><li><strong>Testes:</strong> 160 testes em JavaScript (interface com jsdom, scripts gerados, páginas e publicação) e 18 em Go rodam no GitHub Actions a cada mudança.</li><li><strong>Windows de verdade:</strong> os instaladores .exe, .bat, PowerShell e o arquivo do winget foram executados numa VM com Windows 11, incluindo SmartScreen, permissão de administrador e cancelamento.</li><li><strong>Dados de fora:</strong> nomes e IDs vindos do índice do winget passam por filtros antes de entrar na página ou nos scripts, para não virarem código.</li><li><strong>Publicação:</strong> GitHub Pages atrás da Cloudflare, política de segurança de conteúdo restrita ao próprio site e conferência do site no ar após cada deploy.</li></ul><div class="pill-list"><span>Node.js</span><span>jsdom</span><span>Playwright</span><span>GitHub Actions</span><span>Cloudflare</span></div></div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container two-column">
+        <div class="section__intro"><span class="eyebrow">05 / Evidências</span><h2>Código e execuções abertos.</h2></div>
+        <div class="section__body"><p>O código, os testes e o histórico de cada publicação estão no repositório. O site está no ar e pode ser usado sem cadastro.</p><p>Este caso descreve um projeto pessoal. Os números acima são do próprio projeto (catálogo e testes); não há métricas de uso publicadas.</p><div class="hero__actions"><a class="btn btn--primary" href="https://winget.caiomartin.dev/" target="_blank" rel="noopener">Abrir o WinGet Toolkit <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a><a class="btn btn--outline" href="https://github.com/Caio-Martin/Automate_winget_deploy/actions" target="_blank" rel="noopener">Consultar execuções</a></div></div>
+      </div>
+    </section>
+    <section class="cta"><div class="container cta__inner"><div><span class="eyebrow">Contato</span><h2>Vamos conversar sobre seu projeto?</h2></div><div class="cta__actions"><a class="btn btn--primary" href="contato.html">Entrar em contato</a><a class="btn btn--outline" href="portfolio.html">Voltar ao portfólio</a></div></div></section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__top">
+      <div class="footer__brand">
+        <a class="brand" href="index.html" aria-label="Caio Martin, Analista de Cloud e Segurança: página inicial">
+
+          <span class="brand__monogram" aria-hidden="true"><svg class="brand__symbol" viewBox="0 0 76 40" focusable="false"><use href="lib/img/brand-symbol.svg#monogram"></use></svg></span><span class="brand__text">
+            <strong>Caio Martin</strong>
+            <small>Analista de Cloud e Segurança</small>
+          </span>
+        </a>
+        <p>Infraestrutura, cloud, redes e cybersecurity, com foco em disponibilidade, segurança e resultados para o seu negócio.</p>
+        <div class="footer__social">
+          <a href="https://www.linkedin.com/in/caio-martin-do-nascimento/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+          <a href="https://wa.me/5511920039625?text=Ol%C3%A1%20Caio!%20Vim%20pelo%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i></a>
+          <a href="mailto:caio.m.nascimento@outlook.com" aria-label="E-mail"><i class="bi bi-envelope" aria-hidden="true"></i></a>
+          <a href="https://github.com/Caio-Martin" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a>
+          <a href="https://learn.microsoft.com/en-us/users/caio-martin-nascimento/" target="_blank" rel="noopener" aria-label="Perfil Microsoft Learn"><i class="bi bi-microsoft" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <span class="footer__heading">Navegação</span>
+        <a href="index.html#sobre">Sobre</a>
+        <a href="index.html#competencias">Competências</a>
+        <a href="portfolio.html">Portfólio</a>
+        <a href="contato.html">Contato</a>
+      </div>
+
+      <div class="footer__col">
+        <span class="footer__heading">Contato</span>
+        <a href="https://wa.me/5511920039625?text=Ol%C3%A1%20Caio!%20Vim%20pelo%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener">(11) 92003-9625</a>
+        <a href="mailto:caio.m.nascimento@outlook.com">caio.m.nascimento@outlook.com</a>
+        <a href="https://www.linkedin.com/in/caio-martin-do-nascimento/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <span id="copyright-year">© 2026 Caio Martin do Nascimento · Todos os direitos reservados</span>
+      <span>Atendimento remoto para todo o Brasil</span>
+    </div>
+
+    <div class="container footer__credential">
+      <a class="credential-seal" href="https://learn.microsoft.com/api/credentials/share/en-us/caio-martin-nascimento/FA57A9E55B6A2B45?sharingId=73F1E9EF587963BA" target="_blank" rel="noopener">
+        <img src="lib/img/badge-applied-skills-ad.png" width="26" height="26" alt="">
+        <span>Administer Active Directory Domain Services</span>
+      </a>
+      <a class="credential-seal" href="https://learn.microsoft.com/en-us/users/caio-martin-nascimento/credentials/dd412f03a027316f" target="_blank" rel="noopener">
+        <img src="lib/img/badge-applied-skills-ad.png" width="26" height="26" alt="">
+        <span>Get started with identities and access using Microsoft Entra</span>
+      </a>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="Voltar ao topo">
+    <i class="bi bi-arrow-up" aria-hidden="true"></i>
+  </button>
+</body>
+</html>

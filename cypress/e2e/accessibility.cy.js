@@ -1,6 +1,6 @@
 describe('acessibilidade automática', () => {
   for (const theme of ['light', 'dark']) {
-    for (const route of ['index.html', 'portfolio.html', 'projeto-portfolio.html', 'projeto-winget-toolkit.html', 'contato.html', '404.html']) {
+    for (const route of ['index.html', 'portfolio.html', 'projeto-portfolio.html', 'projeto-winget-toolkit.html', 'projeto-homelab.html', 'contato.html', '404.html']) {
       it(`verifica WCAG AA em ${route}, tema ${theme}`, () => {
         cy.visit(`/${route}`, { onBeforeLoad(win) {
           win.localStorage.setItem('cmn-theme', theme);

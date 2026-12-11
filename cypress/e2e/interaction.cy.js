@@ -1,4 +1,4 @@
-const pages = ['index.html', 'portfolio.html', 'projeto-portfolio.html', 'projeto-winget-toolkit.html', 'contato.html', '404.html'];
+const pages = ['index.html', 'portfolio.html', 'projeto-portfolio.html', 'projeto-winget-toolkit.html', 'projeto-homelab.html', 'contato.html', '404.html'];
 
 describe('navegação, portfólio e recursos publicados', () => {
   it('publica todos os scripts e estilos necessários', () => {

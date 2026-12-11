@@ -1,6 +1,17 @@
 // Fonte única dos projetos. Execute npm run generate:projects após editar.
 window.portfolioProjects = [
   {
+    title: "Homelab e Cluster Proxmox",
+    category: "Infraestrutura e DevOps",
+    year: "2026",
+    summary: "Infraestrutura física e virtualizada em produção com cluster Proxmox VE (2 nós), quórum distribuído via QDevice para alta disponibilidade e exposição de serviços segura através de Cloudflare Tunnel.",
+    image: "lib/img/portfolio-home.jpg",
+    imageAlt: "Visão geral da infraestrutura e dos servidores do homelab",
+    url: "projeto-homelab.html",
+    cta: "Conhecer o projeto",
+    tags: ["Proxmox", "Cloudflare", "Alta Disponibilidade", "Linux"]
+  },
+  {
     title: "WinGet Toolkit",
     category: "Projeto publicado",
     year: "2026",
