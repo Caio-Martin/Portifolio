@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Projeto: WinGet Toolkit | Caio Martin</title>
-  <meta name="description" content="Estudo de caso do WinGet Toolkit: site que gera instaladores de programas para Windows com o winget, instalador em Go, testes em VM e publicação no GitHub Pages.">
+  <title>Projeto: Homelab Proxmox | Caio Martin</title>
+  <meta name="description" content="Estudo de caso do homelab: cluster Proxmox VE de dois nós com QDevice para o quórum e serviços publicados pelo Cloudflare Tunnel, sem portas abertas no roteador.">
   <meta name="author" content="Caio Martin do Nascimento">
   <meta name="theme-color" content="#0f172a">
   <link rel="icon" type="image/png" href="lib/img/favicon.png">
   <link rel="shortcut icon" href="/favicon.ico">
-  <link rel="canonical" href="https://caiomartin.dev/projeto-winget-toolkit.html">
+  <link rel="canonical" href="https://caiomartin.dev/projeto-homelab.html">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:url" content="https://caiomartin.dev/projeto-winget-toolkit.html">
-  <meta property="og:title" content="Projeto: WinGet Toolkit | Caio Martin">
-  <meta property="og:description" content="Como o WinGet Toolkit monta instaladores de programas para Windows: arquitetura, testes e publicação.">
-  <meta property="og:image" content="https://caiomartin.dev/lib/img/winget-home.jpg">
+  <meta property="og:url" content="https://caiomartin.dev/projeto-homelab.html">
+  <meta property="og:title" content="Projeto: Homelab Proxmox | Caio Martin">
+  <meta property="og:description" content="Cluster Proxmox com QDevice e Cloudflare Tunnel: quórum de três votos e nenhuma porta aberta.">
+  <meta property="og:image" content="https://caiomartin.dev/lib/img/homelab-arquitetura.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -68,67 +68,42 @@
   <main id="conteudo">
     <section class="page-hero" aria-labelledby="case-title">
       <div class="container page-hero__content">
-        <nav class="breadcrumbs" aria-label="Caminho"><a href="index.html">Início</a><i class="bi bi-chevron-right" aria-hidden="true"></i><a href="portfolio.html">Portfólio</a><i class="bi bi-chevron-right" aria-hidden="true"></i><span>WinGet Toolkit</span></nav>
-        <span class="eyebrow eyebrow--light">Projeto publicado / 2026</span>
-        <h1 id="case-title">WinGet Toolkit.<br>O PC novo pronto em um clique.</h1>
-        <p>Um site que monta o instalador dos programas de um computador Windows. A pessoa marca o que quer, baixa um arquivo e os programas são instalados pelo winget, o gerenciador de pacotes da Microsoft.</p>
-        <div class="hero__actions case-hero__actions"><a class="btn btn--primary" href="https://winget.caiomartin.dev/" target="_blank" rel="noopener">Abrir o site <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a><a class="btn btn--outline btn--on-dark" href="https://github.com/Caio-Martin/Automate_winget_deploy" target="_blank" rel="noopener">Ver o código <i class="bi bi-github" aria-hidden="true"></i></a></div>
+        <nav class="breadcrumbs" aria-label="Caminho"><a href="index.html">Início</a><i class="bi bi-chevron-right" aria-hidden="true"></i><a href="portfolio.html">Portfólio</a><i class="bi bi-chevron-right" aria-hidden="true"></i><span>Homelab Proxmox</span></nav>
+        <span class="eyebrow eyebrow--light">Infraestrutura em operação / 2026</span>
+        <h1 id="case-title">Homelab Proxmox.<br>Cluster com quórum e nenhuma porta aberta.</h1>
+        <p>Um cluster de dois servidores com Proxmox VE que roda os serviços de casa e deste site. Um terceiro voto mantém o cluster de pé quando um nó cai, e o Cloudflare Tunnel publica os serviços na internet sem abrir portas no roteador.</p>
       </div>
     </section>
     <section class="section case-cover">
       <div class="container">
         <figure class="case-figure case-figure--wide">
-          <img src="lib/img/winget-home.jpg" width="1200" height="801" alt="Página inicial do WinGet Toolkit: campo de busca, abas de categorias, oito programas recomendados e pacotes prontos" decoding="async">
-          <figcaption>Página inicial: busca, categorias, programas recomendados e pacotes prontos.</figcaption>
+          <img src="lib/img/homelab-arquitetura.jpg" width="1200" height="801" alt="Diagrama do homelab: a internet chega à Cloudflare, que entrega o tráfego por um túnel aberto de dentro do container cloudflared; o cluster tem o nó pve, o nó PROXMOX e o QDevice, cada um com um voto" decoding="async">
+          <figcaption>Arquitetura: dois nós, o QDevice como terceiro voto e o túnel saindo de dentro da rede.</figcaption>
         </figure>
         <ul class="case-facts" aria-label="Números do projeto">
-          <li><strong>81</strong><span>programas testados em uma VM com Windows 11</span></li>
-          <li><strong>16,8 mil</strong><span>pacotes do winget na busca</span></li>
-          <li><strong>5</strong><span>formatos: .exe, .bat, PowerShell, arquivo do winget e comando</span></li>
-          <li><strong>160 + 18</strong><span>testes automatizados em JavaScript e em Go</span></li>
+          <li><strong>2</strong><span>servidores físicos com Proxmox VE 9</span></li>
+          <li><strong>3</strong><span>votos no quórum: dois nós e um QDevice</span></li>
+          <li><strong>0</strong><span>portas abertas no roteador para a internet</span></li>
+          <li><strong>4</strong><span>conexões QUIC do túnel com a Cloudflare</span></li>
         </ul>
       </div>
     </section>
     <section class="section section--soft">
       <div class="container two-column">
-        <div class="section__intro"><span class="eyebrow">01 / Contexto</span><h2>Formatar um PC não devia levar uma tarde.</h2></div>
-        <div class="section__body"><p>Depois de formatar um computador, é preciso baixar e instalar cada programa, um site por vez, clicando em “Avançar” em cada instalador. O winget já instala tudo pela linha de comando, mas exige saber o ID exato de cada pacote e abrir um terminal como administrador.</p><p>O WinGet Toolkit junta as duas coisas: a pessoa escolhe os programas numa página, como numa loja, e baixa um arquivo que faz a instalação sozinho. Não há cadastro nem servidor: tudo é montado no navegador.</p></div>
+        <div class="section__intro"><span class="eyebrow">01 / Contexto</span><h2>Dois servidores não bastam para um cluster.</h2></div>
+        <div class="section__body"><p>Um cluster Proxmox decide por maioria de votos. Com só dois nós, cada um vale um voto: se um deles cai, o outro fica com metade e o cluster trava por segurança, sem poder ligar nem mover máquinas.</p><p>O segundo problema era publicar serviços na internet. Abrir portas no roteador deixa o IP de casa exposto a varreduras e depende de IP fixo.</p></div>
       </div>
     </section>
     <section class="section">
       <div class="container two-column">
-        <div class="section__intro"><span class="eyebrow">02 / Como funciona</span><h2>Marcar, baixar e deixar instalando.</h2></div>
-        <div class="section__body"><ul class="case-list"><li><strong>Catálogo testado:</strong> 81 programas em 8 categorias, incluindo os da Receita Federal, e 8 pacotes prontos (escritório, desenvolvimento, TI). Cada ID entra no catálogo só depois de instalado de verdade numa VM com Windows 11.</li><li><strong>Catálogo completo:</strong> a cada publicação, um script lê o mesmo índice que o winget baixa da Microsoft e gera a busca com os 16,8 mil pacotes. Os mil mais usados aparecem com ícone e fabricante.</li><li><strong>Cinco formatos:</strong> instalador .exe, .bat, script PowerShell, arquivo de importação do winget e o comando pronto para colar. Também há modo de atualização e agendamento semanal.</li><li><strong>Link da seleção:</strong> a lista escolhida vira um endereço curto para compartilhar ou repetir em outro PC.</li></ul></div>
-      </div>
-    </section>
-    <section class="section section--soft">
-      <div class="container case-gallery">
-        <figure class="case-figure">
-          <img src="lib/img/winget-busca.jpg" width="1200" height="801" alt="Busca por microsoft no WinGet Toolkit mostrando pacotes do catálogo completo do winget, cada um com ícone, nome e fabricante" loading="lazy" decoding="async">
-          <figcaption>Busca no catálogo completo: pacotes de fora da lista testada aparecem separados e com aviso.</figcaption>
-        </figure>
-        <figure class="case-figure">
-          <img src="lib/img/winget-instalar.jpg" width="1200" height="801" alt="Tela de instalação do WinGet Toolkit com as abas Instalador .exe, Batch, PowerShell, Winget Import e Comando" loading="lazy" decoding="async">
-          <figcaption>Tela de instalação: o mesmo pedido em cinco formatos, com o SHA-256 do .exe publicado.</figcaption>
-        </figure>
-      </div>
-    </section>
-    <section class="section">
-      <div class="container two-column">
-        <div class="section__intro"><span class="eyebrow">03 / Instalador</span><h2>Um .exe em Go, sem tela preta.</h2></div>
-        <div class="section__body"><p>O .exe é o mesmo arquivo para todo mundo: a lista de programas vai no próprio nome do arquivo. Ao abrir, ele pede permissão de administrador, mostra uma janela de progresso nativa do Windows e, no fim, um resumo do que foi instalado, sem abrir o console.</p><figure class="case-figure case-figure--small"><img src="lib/img/winget-exe-progresso.jpg" width="580" height="250" alt="Janela do WinGet Toolkit no Windows 11 com o texto Instalando 1 de 3, o programa Obsidian e uma barra de progresso" loading="lazy" decoding="async"><figcaption>Janela de progresso durante um teste na VM com Windows 11.</figcaption></figure><div class="pill-list"><span>Go</span><span>API do Windows</span><span>go-winres</span><span>SHA-256</span></div></div>
+        <div class="section__intro"><span class="eyebrow">02 / Quórum</span><h2>Um terceiro voto que cabe num container.</h2></div>
+        <div class="section__body"><ul class="case-list"><li><strong>QDevice:</strong> um container leve roda o <code>corosync-qnetd</code> e dá o terceiro voto. São 3 votos esperados e 2 necessários.</li><li><strong>Nó principal protegido:</strong> se o nó principal cai, o segundo nó e o QDevice somam 2 votos e o cluster continua operando.</li><li><strong>Escolha consciente:</strong> por limitação de hardware, o QDevice roda dentro do segundo nó. Reiniciar esse nó tira dois votos de uma vez, então a manutenção dele é planejada.</li></ul><div class="pill-list"><span>Proxmox VE 9</span><span>Corosync</span><span>QDevice</span><span>LXC</span></div></div>
       </div>
     </section>
     <section class="section section--soft">
       <div class="container two-column">
-        <div class="section__intro"><span class="eyebrow">04 / Qualidade e segurança</span><h2>Testado antes de publicar.</h2></div>
-        <div class="section__body"><ul class="case-list"><li><strong>Testes:</strong> 160 testes em JavaScript (interface com jsdom, scripts gerados, páginas e publicação) e 18 em Go rodam no GitHub Actions a cada mudança.</li><li><strong>Windows de verdade:</strong> os instaladores .exe, .bat, PowerShell e o arquivo do winget foram executados numa VM com Windows 11, incluindo SmartScreen, permissão de administrador e cancelamento.</li><li><strong>Dados de fora:</strong> nomes e IDs vindos do índice do winget passam por filtros antes de entrar na página ou nos scripts, para não virarem código.</li><li><strong>Publicação:</strong> GitHub Pages atrás da Cloudflare, política de segurança de conteúdo restrita ao próprio site e conferência do site no ar após cada deploy.</li></ul><div class="pill-list"><span>Node.js</span><span>jsdom</span><span>Playwright</span><span>GitHub Actions</span><span>Cloudflare</span></div></div>
-      </div>
-    </section>
-    <section class="section">
-      <div class="container two-column">
-        <div class="section__intro"><span class="eyebrow">05 / Evidências</span><h2>Código e execuções abertos.</h2></div>
-        <div class="section__body"><p>O código, os testes e o histórico de cada publicação estão no repositório. O site está no ar e pode ser usado sem cadastro.</p><p>Este caso descreve um projeto pessoal. Os números acima são do próprio projeto (catálogo e testes); não há métricas de uso publicadas.</p><div class="hero__actions"><a class="btn btn--primary" href="https://winget.caiomartin.dev/" target="_blank" rel="noopener">Abrir o WinGet Toolkit <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a><a class="btn btn--outline" href="https://github.com/Caio-Martin/Automate_winget_deploy/actions" target="_blank" rel="noopener">Consultar execuções</a></div></div>
+        <div class="section__intro"><span class="eyebrow">03 / Acesso externo</span><h2>Publicar sem abrir porta.</h2></div>
+        <div class="section__body"><ul class="case-list"><li><strong>Túnel de saída:</strong> o <code>cloudflared</code> roda num container e abre conexões QUIC de dentro para a Cloudflare. Nenhuma conexão entra pelo roteador.</li><li><strong>Um subdomínio por serviço:</strong> as regras do túnel mandam cada endereço de caiomartin.dev para o serviço interno certo.</li><li><strong>Proteção na borda:</strong> DNS, WAF e cabeçalhos de segurança ficam na Cloudflare, antes de o tráfego chegar em casa. Uma auditoria semanal confere as regras e o tráfego bloqueado.</li></ul><div class="pill-list"><span>Cloudflare Tunnel</span><span>WAF</span><span>DNS</span><span>QUIC</span></div></div>
       </div>
     </section>
     <section class="cta"><div class="container cta__inner"><div><span class="eyebrow">Contato</span><h2>Vamos conversar sobre seu projeto?</h2></div><div class="cta__actions"><a class="btn btn--primary" href="contato.html">Entrar em contato</a><a class="btn btn--outline" href="portfolio.html">Voltar ao portfólio</a></div></div></section>
