@@ -5,8 +5,8 @@ window.portfolioProjects = [
     category: "Projeto publicado",
     year: "2026",
     summary: "Site que monta o instalador dos programas de um PC novo: a pessoa marca os apps e baixa um .exe, .bat, PowerShell ou arquivo do winget. São 81 programas testados em VM, busca nos 16,8 mil pacotes do winget e um instalador em Go com janela de progresso.",
-    image: "lib/img/winget-home.jpg",
-    imageAlt: "Página inicial do WinGet Toolkit com a busca, as categorias e os programas recomendados",
+    image: "lib/img/winget-card.jpg",
+    imageAlt: "Arte do WinGet Toolkit: PC formatado? Tudo instalado em um clique, com uma janela do instalador mostrando ícones de programas e a barra de progresso",
     url: "projeto-winget-toolkit.html",
     cta: "Conhecer o projeto",
     tags: ["JavaScript", "Go", "winget", "GitHub Actions"]
