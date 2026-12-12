@@ -84,8 +84,8 @@
         <ul class="case-facts" aria-label="Números do projeto">
           <li><strong>81</strong><span>programas testados em uma VM com Windows 11</span></li>
           <li><strong>16,8 mil</strong><span>pacotes do winget na busca</span></li>
-          <li><strong>5</strong><span>formatos: .exe, .bat, PowerShell, arquivo do winget e comando</span></li>
-          <li><strong>160 + 18</strong><span>testes automatizados em JavaScript e em Go</span></li>
+          <li><strong>4</strong><span>formatos: .exe, .bat, PowerShell e arquivo do winget</span></li>
+          <li><strong>159 + 18</strong><span>testes automatizados em JavaScript e em Go</span></li>
         </ul>
       </div>
     </section>
@@ -98,7 +98,7 @@
     <section class="section">
       <div class="container two-column">
         <div class="section__intro"><span class="eyebrow">02 / Como funciona</span><h2>Marcar, baixar e deixar instalando.</h2></div>
-        <div class="section__body"><ul class="case-list"><li><strong>Catálogo testado:</strong> 81 programas em 8 categorias, incluindo os da Receita Federal, e 8 pacotes prontos (escritório, desenvolvimento, TI). Cada ID entra no catálogo só depois de instalado de verdade numa VM com Windows 11.</li><li><strong>Catálogo completo:</strong> a cada publicação, um script lê o mesmo índice que o winget baixa da Microsoft e gera a busca com os 16,8 mil pacotes. Os mil mais usados aparecem com ícone e fabricante.</li><li><strong>Cinco formatos:</strong> instalador .exe, .bat, script PowerShell, arquivo de importação do winget e o comando pronto para colar. Também há modo de atualização e agendamento semanal.</li><li><strong>Link da seleção:</strong> a lista escolhida vira um endereço curto para compartilhar ou repetir em outro PC.</li></ul></div>
+        <div class="section__body"><ul class="case-list"><li><strong>Catálogo testado:</strong> 81 programas em 8 categorias, incluindo os da Receita Federal, e 8 pacotes prontos (escritório, desenvolvimento, TI). Cada ID entra no catálogo só depois de instalado de verdade numa VM com Windows 11.</li><li><strong>Catálogo completo:</strong> a cada publicação, um script lê o mesmo índice que o winget baixa da Microsoft e gera a busca com os 16,8 mil pacotes. Os mil mais usados aparecem com ícone e fabricante.</li><li><strong>Quatro formatos:</strong> instalador .exe, .bat, script PowerShell e arquivo de importação do winget. Também há modo de atualização e agendamento semanal.</li><li><strong>Link da seleção:</strong> a lista escolhida vira um endereço curto para compartilhar ou repetir em outro PC.</li></ul></div>
       </div>
     </section>
     <section class="section section--soft">
@@ -108,21 +108,21 @@
           <figcaption>Busca no catálogo completo: pacotes de fora da lista testada aparecem separados e com aviso.</figcaption>
         </figure>
         <figure class="case-figure">
-          <img src="lib/img/winget-instalar.jpg" width="1200" height="801" alt="Tela de instalação do WinGet Toolkit com as abas Instalador .exe, Batch, PowerShell, Winget Import e Comando" loading="lazy" decoding="async">
-          <figcaption>Tela de instalação: o mesmo pedido em cinco formatos, com o SHA-256 do .exe publicado.</figcaption>
+          <img src="lib/img/winget-instalar.jpg" width="1200" height="801" alt="Tela de instalação do WinGet Toolkit com as abas Instalador .exe, Batch, PowerShell e Winget Import" loading="lazy" decoding="async">
+          <figcaption>Tela de instalação: o mesmo pedido em quatro formatos, com o .exe como opção principal.</figcaption>
         </figure>
       </div>
     </section>
     <section class="section">
       <div class="container two-column">
         <div class="section__intro"><span class="eyebrow">03 / Instalador</span><h2>Um .exe em Go, sem tela preta.</h2></div>
-        <div class="section__body"><p>O .exe é o mesmo arquivo para todo mundo: a lista de programas vai no próprio nome do arquivo. Ao abrir, ele pede permissão de administrador, mostra uma janela de progresso nativa do Windows e, no fim, um resumo do que foi instalado, sem abrir o console.</p><figure class="case-figure case-figure--small"><img src="lib/img/winget-exe-progresso.jpg" width="580" height="250" alt="Janela do WinGet Toolkit no Windows 11 com o texto Instalando 1 de 3, o programa Obsidian e uma barra de progresso" loading="lazy" decoding="async"><figcaption>Janela de progresso durante um teste na VM com Windows 11.</figcaption></figure><div class="pill-list"><span>Go</span><span>API do Windows</span><span>go-winres</span><span>SHA-256</span></div></div>
+        <div class="section__body"><p>O .exe é o mesmo arquivo para todo mundo: a lista de programas vai no próprio nome do arquivo. Ao abrir, ele pede permissão de administrador, mostra uma janela de progresso nativa do Windows e, no fim, um resumo do que foi instalado, sem abrir o console.</p><figure class="case-figure case-figure--small"><img src="lib/img/winget-exe-progresso.jpg" width="580" height="250" alt="Janela do WinGet Toolkit no Windows 11 com o texto Instalando 1 de 3, o programa Obsidian e uma barra de progresso" loading="lazy" decoding="async"><figcaption>Janela de progresso durante um teste na VM com Windows 11.</figcaption></figure><div class="pill-list"><span>Go</span><span>API do Windows</span><span>go-winres</span></div></div>
       </div>
     </section>
     <section class="section section--soft">
       <div class="container two-column">
         <div class="section__intro"><span class="eyebrow">04 / Qualidade e segurança</span><h2>Testado antes de publicar.</h2></div>
-        <div class="section__body"><ul class="case-list"><li><strong>Testes:</strong> 160 testes em JavaScript (interface com jsdom, scripts gerados, páginas e publicação) e 18 em Go rodam no GitHub Actions a cada mudança.</li><li><strong>Windows de verdade:</strong> os instaladores .exe, .bat, PowerShell e o arquivo do winget foram executados numa VM com Windows 11, incluindo SmartScreen, permissão de administrador e cancelamento.</li><li><strong>Dados de fora:</strong> nomes e IDs vindos do índice do winget passam por filtros antes de entrar na página ou nos scripts, para não virarem código.</li><li><strong>Publicação:</strong> GitHub Pages atrás da Cloudflare, política de segurança de conteúdo restrita ao próprio site e conferência do site no ar após cada deploy.</li></ul><div class="pill-list"><span>Node.js</span><span>jsdom</span><span>Playwright</span><span>GitHub Actions</span><span>Cloudflare</span></div></div>
+        <div class="section__body"><ul class="case-list"><li><strong>Testes:</strong> 159 testes em JavaScript (interface com jsdom, scripts gerados, páginas e publicação) e 18 em Go rodam no GitHub Actions a cada mudança.</li><li><strong>Windows de verdade:</strong> os instaladores .exe, .bat, PowerShell e o arquivo do winget foram executados numa VM com Windows 11, incluindo SmartScreen, permissão de administrador e cancelamento.</li><li><strong>Dados de fora:</strong> nomes e IDs vindos do índice do winget passam por filtros antes de entrar na página ou nos scripts, para não virarem código.</li><li><strong>Publicação:</strong> GitHub Pages atrás da Cloudflare, política de segurança de conteúdo restrita ao próprio site e conferência do site no ar após cada deploy.</li></ul><div class="pill-list"><span>Node.js</span><span>jsdom</span><span>Playwright</span><span>GitHub Actions</span><span>Cloudflare</span></div></div>
       </div>
     </section>
     <section class="section">
