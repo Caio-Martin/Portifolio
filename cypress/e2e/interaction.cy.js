@@ -45,6 +45,10 @@ describe('navegação, portfólio e recursos publicados', () => {
     cy.location('pathname').should('eq', '/projeto-winget-toolkit.html');
     cy.get('#case-title').should('be.visible');
     cy.go('back');
+    cy.get('[data-project-posts] a[href="projeto-homelab.html"]').click();
+    cy.location('pathname').should('eq', '/projeto-homelab.html');
+    cy.get('#case-title').should('be.visible');
+    cy.go('back');
     cy.get('[data-project-posts] a[href="projeto-portfolio.html"]').click();
     cy.location('pathname').should('eq', '/projeto-portfolio.html');
     cy.get('#case-title').should('be.visible');
