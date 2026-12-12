@@ -28,7 +28,7 @@ window.portfolioProjects = [
     year: "2026",
     summary: "Site estático com identidade própria, navegação responsiva, tema claro e escuro, formulário de contato e publicação automatizada no GitHub Pages.",
     image: "lib/img/portfolio-card.jpg",
-    imageAlt: "Arte do portfólio: um portfólio que se testa e se publica sozinho, com o site aberto num navegador e a lista de verificações de cada publicação",
+    imageAlt: "Arte do portfólio: do commit ao ar, sem deploy manual, com o site aberto num navegador e o caminho Git, GitHub Actions, GitHub Pages e Cloudflare",
     url: "projeto-portfolio.html",
     cta: "Conhecer o projeto",
     tags: ["HTML", "CSS", "JavaScript", "GitHub Actions"]
