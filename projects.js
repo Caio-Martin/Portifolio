@@ -12,6 +12,17 @@ window.portfolioProjects = [
     tags: ["JavaScript", "Go", "winget", "GitHub Actions"]
   },
   {
+    title: "Homelab Proxmox",
+    category: "Infraestrutura em operação",
+    year: "2026",
+    summary: "Cluster de dois servidores com Proxmox VE 9 e um QDevice como terceiro voto, para o cluster continuar de pé quando o nó principal cai. Os serviços saem para a internet pelo Cloudflare Tunnel, sem nenhuma porta aberta no roteador.",
+    image: "lib/img/homelab-arquitetura.jpg",
+    imageAlt: "Diagrama do homelab com os dois nós Proxmox, o QDevice e o túnel da Cloudflare",
+    url: "projeto-homelab.html",
+    cta: "Conhecer o projeto",
+    tags: ["Proxmox", "Corosync", "Cloudflare Tunnel", "Linux"]
+  },
+  {
     title: "Portfólio profissional",
     category: "Projeto publicado",
     year: "2026",

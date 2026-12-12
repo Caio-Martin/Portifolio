@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projeto: Homelab Proxmox | Caio Martin</title>
+  <meta name="description" content="Estudo de caso do homelab: cluster Proxmox VE de dois nós com QDevice para o quórum e serviços publicados pelo Cloudflare Tunnel, sem portas abertas no roteador.">
+  <meta name="author" content="Caio Martin do Nascimento">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" type="image/png" href="lib/img/favicon.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="canonical" href="https://caiomartin.dev/projeto-homelab.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://caiomartin.dev/projeto-homelab.html">
+  <meta property="og:title" content="Projeto: Homelab Proxmox | Caio Martin">
+  <meta property="og:description" content="Cluster Proxmox com QDevice e Cloudflare Tunnel: quórum de três votos e nenhuma porta aberta.">
+  <meta property="og:image" content="https://caiomartin.dev/lib/img/homelab-arquitetura.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="theme.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <aside class="topbar" aria-label="Contatos rápidos">
+    <div class="container topbar__inner">
+      <span><i class="bi bi-stars" aria-hidden="true"></i> Infraestrutura, cloud e segurança</span>
+      <div class="topbar__links">
+        <a href="mailto:caio.m.nascimento@outlook.com"><i class="bi bi-envelope" aria-hidden="true"></i> caio.m.nascimento@outlook.com</a>
+        <a href="https://www.linkedin.com/in/caio-martin-do-nascimento/" target="_blank" rel="noopener"><i class="bi bi-linkedin" aria-hidden="true"></i> LinkedIn</a>
+      </div>
+    </div>
+  </aside>
+
+  <header class="site-header" id="topo">
+    <nav class="container nav" aria-label="Navegação principal">
+      <a class="brand" href="index.html" aria-label="Caio Martin, Analista de Cloud e Segurança: página inicial">
+        <span class="brand__monogram" aria-hidden="true"><svg class="brand__symbol" viewBox="0 0 76 40" focusable="false"><use href="lib/img/brand-symbol.svg#monogram"></use></svg></span><span class="brand__text">
+          <strong>Caio Martin</strong>
+          <small>Analista de Cloud e Segurança</small>
+        </span>
+      </a>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Ativar tema escuro" title="Ativar tema escuro">
+        <i class="bi bi-moon-stars-fill" aria-hidden="true" data-theme-icon></i>
+      </button>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
+
+      <div class="nav__menu" id="menu">
+        <a href="index.html#sobre">Sobre</a>
+        <a href="index.html#competencias">Competências</a>
+        <a href="portfolio.html" aria-current="page">Portfólio</a>
+        <a class="btn btn--small" href="contato.html"><i class="bi bi-send" aria-hidden="true"></i> Contato</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <section class="page-hero" aria-labelledby="case-title">
+      <div class="container page-hero__content">
+        <nav class="breadcrumbs" aria-label="Caminho"><a href="index.html">Início</a><i class="bi bi-chevron-right" aria-hidden="true"></i><a href="portfolio.html">Portfólio</a><i class="bi bi-chevron-right" aria-hidden="true"></i><span>Homelab Proxmox</span></nav>
+        <span class="eyebrow eyebrow--light">Infraestrutura em operação / 2026</span>
+        <h1 id="case-title">Homelab Proxmox.<br>Cluster com quórum e nenhuma porta aberta.</h1>
+        <p>Um cluster de dois servidores com Proxmox VE que roda os serviços de casa e deste site. Um terceiro voto mantém o cluster de pé quando um nó cai, e o Cloudflare Tunnel publica os serviços na internet sem abrir portas no roteador.</p>
+      </div>
+    </section>
+    <section class="section case-cover">
+      <div class="container">
+        <figure class="case-figure case-figure--wide">
+          <img src="lib/img/homelab-arquitetura.jpg" width="1200" height="801" alt="Diagrama do homelab: a internet chega à Cloudflare, que entrega o tráfego por um túnel aberto de dentro do container cloudflared; o cluster tem o nó pve, o nó PROXMOX e o QDevice, cada um com um voto" decoding="async">
+          <figcaption>Arquitetura: dois nós, o QDevice como terceiro voto e o túnel saindo de dentro da rede.</figcaption>
+        </figure>
+        <ul class="case-facts" aria-label="Números do projeto">
+          <li><strong>2</strong><span>servidores físicos com Proxmox VE 9</span></li>
+          <li><strong>3</strong><span>votos no quórum: dois nós e um QDevice</span></li>
+          <li><strong>0</strong><span>portas abertas no roteador para a internet</span></li>
+          <li><strong>4</strong><span>conexões QUIC do túnel com a Cloudflare</span></li>
+        </ul>
+      </div>
+    </section>
+    <section class="section section--soft">
+      <div class="container two-column">
+        <div class="section__intro"><span class="eyebrow">01 / Contexto</span><h2>Dois servidores não bastam para um cluster.</h2></div>
+        <div class="section__body"><p>Um cluster Proxmox decide por maioria de votos. Com só dois nós, cada um vale um voto: se um deles cai, o outro fica com metade e o cluster trava por segurança, sem poder ligar nem mover máquinas.</p><p>O segundo problema era publicar serviços na internet. Abrir portas no roteador deixa o IP de casa exposto a varreduras e depende de IP fixo.</p></div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container two-column">
+        <div class="section__intro"><span class="eyebrow">02 / Quórum</span><h2>Um terceiro voto que cabe num container.</h2></div>
+        <div class="section__body"><ul class="case-list"><li><strong>QDevice:</strong> um container leve roda o <code>corosync-qnetd</code> e dá o terceiro voto. São 3 votos esperados e 2 necessários.</li><li><strong>Nó principal protegido:</strong> se o nó principal cai, o segundo nó e o QDevice somam 2 votos e o cluster continua operando.</li><li><strong>Escolha consciente:</strong> por limitação de hardware, o QDevice roda dentro do segundo nó. Reiniciar esse nó tira dois votos de uma vez, então a manutenção dele é planejada.</li></ul><div class="pill-list"><span>Proxmox VE 9</span><span>Corosync</span><span>QDevice</span><span>LXC</span></div></div>
+      </div>
+    </section>
+    <section class="section section--soft">
+      <div class="container two-column">
+        <div class="section__intro"><span class="eyebrow">03 / Acesso externo</span><h2>Publicar sem abrir porta.</h2></div>
+        <div class="section__body"><ul class="case-list"><li><strong>Túnel de saída:</strong> o <code>cloudflared</code> roda num container e abre conexões QUIC de dentro para a Cloudflare. Nenhuma conexão entra pelo roteador.</li><li><strong>Um subdomínio por serviço:</strong> as regras do túnel mandam cada endereço de caiomartin.dev para o serviço interno certo.</li><li><strong>Proteção na borda:</strong> DNS, WAF e cabeçalhos de segurança ficam na Cloudflare, antes de o tráfego chegar em casa. Uma auditoria semanal confere as regras e o tráfego bloqueado.</li></ul><div class="pill-list"><span>Cloudflare Tunnel</span><span>WAF</span><span>DNS</span><span>QUIC</span></div></div>
+      </div>
+    </section>
+    <section class="cta"><div class="container cta__inner"><div><span class="eyebrow">Contato</span><h2>Vamos conversar sobre seu projeto?</h2></div><div class="cta__actions"><a class="btn btn--primary" href="contato.html">Entrar em contato</a><a class="btn btn--outline" href="portfolio.html">Voltar ao portfólio</a></div></div></section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__top">
+      <div class="footer__brand">
+        <a class="brand" href="index.html" aria-label="Caio Martin, Analista de Cloud e Segurança: página inicial">
+
+          <span class="brand__monogram" aria-hidden="true"><svg class="brand__symbol" viewBox="0 0 76 40" focusable="false"><use href="lib/img/brand-symbol.svg#monogram"></use></svg></span><span class="brand__text">
+            <strong>Caio Martin</strong>
+            <small>Analista de Cloud e Segurança</small>
+          </span>
+        </a>
+        <p>Infraestrutura, cloud, redes e cybersecurity, com foco em disponibilidade, segurança e resultados para o seu negócio.</p>
+        <div class="footer__social">
+          <a href="https://www.linkedin.com/in/caio-martin-do-nascimento/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+          <a href="https://wa.me/5511920039625?text=Ol%C3%A1%20Caio!%20Vim%20pelo%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i></a>
+          <a href="mailto:caio.m.nascimento@outlook.com" aria-label="E-mail"><i class="bi bi-envelope" aria-hidden="true"></i></a>
+          <a href="https://github.com/Caio-Martin" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a>
+          <a href="https://learn.microsoft.com/en-us/users/caio-martin-nascimento/" target="_blank" rel="noopener" aria-label="Perfil Microsoft Learn"><i class="bi bi-microsoft" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <span class="footer__heading">Navegação</span>
+        <a href="index.html#sobre">Sobre</a>
+        <a href="index.html#competencias">Competências</a>
+        <a href="portfolio.html">Portfólio</a>
+        <a href="contato.html">Contato</a>
+      </div>
+
+      <div class="footer__col">
+        <span class="footer__heading">Contato</span>
+        <a href="https://wa.me/5511920039625?text=Ol%C3%A1%20Caio!%20Vim%20pelo%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener">(11) 92003-9625</a>
+        <a href="mailto:caio.m.nascimento@outlook.com">caio.m.nascimento@outlook.com</a>
+        <a href="https://www.linkedin.com/in/caio-martin-do-nascimento/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <span id="copyright-year">© 2026 Caio Martin do Nascimento · Todos os direitos reservados</span>
+      <span>Atendimento remoto para todo o Brasil</span>
+    </div>
+
+    <div class="container footer__credential">
+      <a class="credential-seal" href="https://learn.microsoft.com/api/credentials/share/en-us/caio-martin-nascimento/FA57A9E55B6A2B45?sharingId=73F1E9EF587963BA" target="_blank" rel="noopener">
+        <img src="lib/img/badge-applied-skills-ad.png" width="26" height="26" alt="">
+        <span>Administer Active Directory Domain Services</span>
+      </a>
+      <a class="credential-seal" href="https://learn.microsoft.com/en-us/users/caio-martin-nascimento/credentials/dd412f03a027316f" target="_blank" rel="noopener">
+        <img src="lib/img/badge-applied-skills-ad.png" width="26" height="26" alt="">
+        <span>Get started with identities and access using Microsoft Entra</span>
+      </a>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="Voltar ao topo">
+    <i class="bi bi-arrow-up" aria-hidden="true"></i>
+  </button>
+</body>
+</html>
