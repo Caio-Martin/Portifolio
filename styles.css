@@ -158,7 +158,7 @@ section[id] { scroll-margin-top: 100px; }
 .project { display: grid; grid-template-columns: 300px 1fr; align-items: center; gap: 36px; border-top: 1px solid var(--line); padding: 28px 0; }
 .project__media { height: 184px; background-position: center; background-size: cover; }
 .project__media--site { background-image: url('lib/img/thumb-site.jpg'); }
-.project__media--winget { background-image: url('lib/img/winget-home.jpg'); background-position: top center; border: 1px solid var(--line); }
+.project__media--winget { background-image: url('lib/img/winget-card.jpg'); background-size: cover; background-position: center; border: 1px solid var(--line); }
 .project__media--dashboard { background-image: url('lib/img/thumb-dashboard.jpg'); }
 .project__media--automation { background-image: url('lib/img/thumb-automation.jpg'); }
 .project__tag { display: inline-flex; margin-bottom: 10px; color: var(--blue); font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
@@ -175,22 +175,22 @@ section[id] { scroll-margin-top: 100px; }
 .page-hero .eyebrow { display: block; margin-bottom: 16px; color: #9cbcff; }
 .breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 10px; margin-bottom: 25px; color: #c6d5ec; }
 .breadcrumbs span { color: #fff; }
-.carousel-shell { position: relative; padding: 0 58px 48px; }
+.carousel-shell { position: relative; padding: 0 16px 48px; max-width: 1100px; margin: 0 auto; }
 .carousel__viewport { overflow: hidden; border-radius: var(--radius); }
 .carousel__track { display: flex; transition: transform 360ms ease; }
-.carousel-slide { min-width: 100%; min-height: 430px; display: grid; grid-template-columns: 1fr 1fr; background: var(--surface); border: 1px solid var(--line); }
-.carousel-slide__media { width: 100%; height: 100%; min-height: 430px; object-fit: cover; }
-.carousel-slide__body { display: flex; flex-direction: column; justify-content: center; padding: 44px; }
+.carousel-slide { min-width: 100%; min-height: 430px; display: grid; grid-template-columns: 1.15fr .85fr; background: var(--surface); border: 1px solid var(--line); }
+.carousel-slide__media { width: 100%; height: 100%; min-height: 430px; object-fit: contain; background: #0b1220; }
+.carousel-slide__body { display: flex; flex-direction: column; justify-content: center; padding: 36px 44px; }
 .carousel-slide__meta, .post-card__meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 .carousel-slide__meta span, .post-card__meta span { padding: 7px 10px; background: var(--tint-blue); color: var(--blue); border-radius: var(--radius); font-size: 11px; font-weight: 700; }
 .carousel-slide__body p, .post-card__body p { color: var(--muted); font-size: 14px; }
 .carousel-slide__tags, .post-card__tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 18px 0 24px; list-style: none; }
 .carousel-slide__tags li, .post-card__tags li { padding: 7px 9px; border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink-2); font-size: 11px; }
-.carousel__button { display: none; position: absolute; top: calc(50% - 28px); z-index: 2; width: 48px; height: 48px; place-items: center; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink); }
+.carousel__button { display: none; position: absolute; top: calc(50% - 28px); z-index: 2; width: 44px; height: 44px; place-items: center; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink); box-shadow: 0 4px 12px rgba(0,0,0,.08); }
 .carousel-ready .carousel__button { display: grid; }
-.carousel__button--prev { left: 0; }
-.carousel__button--next { right: 0; }
-.carousel__dots { display: none; position: absolute; left: 58px; right: 58px; bottom: 0; justify-content: center; gap: 8px; }
+.carousel__button--prev { left: -22px; }
+.carousel__button--next { right: -22px; }
+.carousel__dots { display: none; position: absolute; left: 16px; right: 16px; bottom: 0; justify-content: center; gap: 8px; }
 .carousel-ready .carousel__dots { display: flex; }
 .carousel__dots button { width: 40px; height: 24px; border: 0; padding: 8px 2px; background: transparent; }
 .carousel__dots button::after { content: ''; display: block; height: 8px; border-radius: 4px; background: var(--dot-idle); }
