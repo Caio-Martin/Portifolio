@@ -45,16 +45,6 @@ window.portfolioProjects = [
     tags: ["HTML", "CSS", "JavaScript", "GitHub Actions"]
   },
   {
-    title: "Cluster de virtualização Proxmox",
-    category: "Cloud e virtualização",
-    year: "Estudo planejado",
-    summary: "Escopo proposto: explorar máquinas virtuais, backups e snapshots com Proxmox e Azure. A implementação e os resultados ainda não estão documentados.",
-    image: "lib/img/thumb-dashboard.jpg",
-    imageAlt: "Imagem ilustrativa de um painel de monitoramento",
-    status: "planned",
-    tags: ["Proxmox", "Azure", "Windows Server"]
-  },
-  {
     title: "Rede corporativa Ubiquiti",
     category: "Redes",
     year: "Estudo planejado",

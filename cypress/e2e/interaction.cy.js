@@ -20,8 +20,8 @@ describe('navegação, portfólio e recursos publicados', () => {
 
   it('controla o carrossel e impede foco nos slides ocultos', () => {
     cy.visit('/portfolio.html');
-    cy.get('[data-carousel-slide]').should('have.length', 7);
-    cy.get('[data-project-posts] article').should('have.length', 7);
+    cy.get('[data-carousel-slide]').should('have.length', 6);
+    cy.get('[data-project-posts] article').should('have.length', 6);
     cy.get('[data-carousel-next]').click();
     cy.get('[data-carousel-slide]').eq(1).should('have.attr', 'aria-hidden', 'false');
     cy.get('[data-carousel-slide]').first().should('have.attr', 'inert');
@@ -40,7 +40,7 @@ describe('navegação, portfólio e recursos publicados', () => {
 
   it('distingue projeto publicado de estudos e abre o caso documentado', () => {
     cy.visit('/portfolio.html');
-    cy.get('[data-project-posts] .project-status').should('have.length', 3).first().should('contain', 'Estudo planejado');
+    cy.get('[data-project-posts] .project-status').should('have.length', 2).first().should('contain', 'Estudo planejado');
     cy.get('[data-project-posts] a').first().click();
     cy.location('pathname').should('eq', '/projeto-winget-toolkit.html');
     cy.get('#case-title').should('be.visible');
@@ -91,7 +91,7 @@ describe('conteúdo disponível quando os scripts falham', () => {
   });
   it('apresenta os projetos e links no HTML inicial', () => {
     cy.visit('/portfolio.html');
-    cy.get('[data-project-posts] article').should('have.length', 7);
+    cy.get('[data-project-posts] article').should('have.length', 6);
     cy.get('[data-project-posts] a').first().should('be.visible');
     cy.get('[data-carousel-next]').should('not.be.visible');
   });
