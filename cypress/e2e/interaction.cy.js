@@ -1,4 +1,4 @@
-const pages = ['index.html', 'portfolio.html', 'projeto-portfolio.html', 'projeto-winget-toolkit.html', 'projeto-homelab.html', 'contato.html', '404.html'];
+const pages = ['index.html', 'portfolio.html', 'projeto-portfolio.html', 'projeto-winget-toolkit.html', 'projeto-homelab.html', 'projeto-wazuh-siem.html', 'contato.html', '404.html'];
 
 describe('navegação, portfólio e recursos publicados', () => {
   it('publica todos os scripts e estilos necessários', () => {
@@ -40,7 +40,7 @@ describe('navegação, portfólio e recursos publicados', () => {
 
   it('distingue projeto publicado de estudos e abre o caso documentado', () => {
     cy.visit('/portfolio.html');
-    cy.get('[data-project-posts] .project-status').should('have.length', 3).first().should('contain', 'Estudo planejado');
+    cy.get('[data-project-posts] .project-status').should('have.length', 2).first().should('contain', 'Estudo planejado');
     cy.get('[data-project-posts] a').first().click();
     cy.location('pathname').should('eq', '/projeto-winget-toolkit.html');
     cy.get('#case-title').should('be.visible');
