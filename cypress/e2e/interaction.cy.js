@@ -79,6 +79,11 @@ describe('navegação, portfólio e recursos publicados', () => {
 
 describe('conteúdo disponível quando os scripts falham', () => {
   beforeEach(() => {
+    // Em produção o GitHub Pages manda max-age=600: sem desligar o cache, o script.js
+    // dos testes anteriores vem do cache do navegador, o cy.intercept não pega e a
+    // página roda com JS (o menu mobile fica fechado).
+    Cypress.automation('remote:debugger:protocol', { command: 'Network.enable', params: {} });
+    Cypress.automation('remote:debugger:protocol', { command: 'Network.setCacheDisabled', params: { cacheDisabled: true } });
     cy.intercept('GET', '**/script.js', { body: '// script indisponível', headers: { 'content-type': 'application/javascript' } });
     cy.intercept('GET', '**/theme.js', { body: '// script indisponível', headers: { 'content-type': 'application/javascript' } });
   });
