@@ -12,6 +12,17 @@ window.portfolioProjects = [
     tags: ["JavaScript", "Go", "winget", "GitHub Actions"]
   },
   {
+    title: "SIEM Wazuh com UniFi",
+    category: "Segurança em operação",
+    year: "2026",
+    summary: "Wazuh como SIEM do homelab: recebe os logs dos servidores e da rede UniFi, com decoders e regras próprias, dashboard dedicado e bloqueio automático no firewall do gateway quando um IP de fora ataca.",
+    image: "lib/img/wazuh-card.jpg",
+    imageAlt: "Arte do projeto: logos do Wazuh e da UniFi, o texto Ataque na rede? O SIEM vê e bloqueia sozinho, e uma janela do dashboard com 198 alertas e um IP bloqueado pelo Active Response",
+    url: "projeto-wazuh-siem.html",
+    cta: "Conhecer o projeto",
+    tags: ["Wazuh", "SIEM", "UniFi", "Python"]
+  },
+  {
     title: "Homelab Proxmox",
     category: "Infraestrutura em operação",
     year: "2026",
@@ -32,16 +43,6 @@ window.portfolioProjects = [
     url: "projeto-portfolio.html",
     cta: "Conhecer o projeto",
     tags: ["HTML", "CSS", "JavaScript", "GitHub Actions"]
-  },
-  {
-    title: "Cluster de virtualização Proxmox",
-    category: "Cloud e virtualização",
-    year: "Estudo planejado",
-    summary: "Escopo proposto: explorar máquinas virtuais, backups e snapshots com Proxmox e Azure. A implementação e os resultados ainda não estão documentados.",
-    image: "lib/img/thumb-dashboard.jpg",
-    imageAlt: "Imagem ilustrativa de um painel de monitoramento",
-    status: "planned",
-    tags: ["Proxmox", "Azure", "Windows Server"]
   },
   {
     title: "Rede corporativa Ubiquiti",

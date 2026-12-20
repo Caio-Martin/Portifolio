@@ -161,6 +161,10 @@ section[id] { scroll-margin-top: 100px; }
 .project__media--winget { background-image: url('lib/img/winget-card.jpg'); height: auto; aspect-ratio: 16 / 10; background-size: 100% 100%; border: 1px solid var(--line); }
 .project__media--dashboard { background-image: url('lib/img/thumb-dashboard.jpg'); }
 .project__media--automation { background-image: url('lib/img/thumb-automation.jpg'); }
+.project__media--wazuh { background-image: url('lib/img/wazuh-card.jpg'); height: auto; aspect-ratio: 16 / 10; background-size: 100% 100%; border: 1px solid var(--line); }
+.project__media--homelab { background-color: #fff; background-image: url('lib/img/homelab-arquitetura.jpg'); height: auto; aspect-ratio: 1200 / 801; background-size: 100% 100%; border: 1px solid var(--line); }
+/* O simbolo bi-kanban vem com as barras penduradas no topo; girado, vira barras subindo da base. */
+.bi-kanban::before { transform: rotate(180deg); }
 .project__tag { display: inline-flex; margin-bottom: 10px; color: var(--blue); font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .project h3 { font-size: 26px; }
 .project p { color: var(--muted); font-size: 14px; margin-bottom: 0; }
@@ -285,7 +289,9 @@ section[id] { scroll-margin-top: 100px; }
   .section { padding-block: 60px; }
   .project { grid-template-columns: 1fr; gap: 24px; }
   .project__media { height: 230px; }
-  .project__media--winget { height: auto; }
+  .project__media--winget,
+  .project__media--wazuh,
+  .project__media--homelab { height: auto; }
   .carousel-shell { padding-inline: 0; }
   .carousel-slide { grid-template-columns: 1fr; }
   .carousel-slide__media { min-height: 0; height: auto; }
