@@ -88,6 +88,15 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Apontar caiomartin.dev direto para o GitHub Pages
+        # O Bot Fight Mode da Cloudflare desafia (403) os runners do GitHub e o plano
+        # gratuito nao permite excecao. A conferencia vai direto na origem (GitHub
+        # Pages, com o certificado do proprio dominio), sem passar pela Cloudflare.
+        run: |
+          IP=$(getent ahostsv4 caio-martin.github.io | awk 'NR==1{print $1}')
+          test -n "$IP" || { echo "nao resolveu caio-martin.github.io"; exit 1; }
+          echo "$IP caiomartin.dev" | sudo tee -a /etc/hosts
+          curl -sS -o /dev/null -w "origem $IP: HTTP %{http_code}\n" "https://caiomartin.dev/"
       - name: Wait for deployed endpoint
         run: |
           for i in 1 2 3 4 5 6; do
