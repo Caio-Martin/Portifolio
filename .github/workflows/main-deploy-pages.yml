@@ -77,7 +77,10 @@ jobs:
     needs: deploy
     runs-on: ubuntu-latest
     env:
-      CYPRESS_BASE_URL: ${{ needs.deploy.outputs.page_url }}
+      # O GitHub devolve page_url com http:// (https_enforced=false: o cert da origem
+      # esta vencido). .dev e HSTS preload: com baseUrl http o Chrome do Cypress forca
+      # https no runner (/__/) e entra em ERR_TOO_MANY_REDIRECTS. Testa sempre o https publico.
+      CYPRESS_BASE_URL: https://caiomartin.dev/
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
