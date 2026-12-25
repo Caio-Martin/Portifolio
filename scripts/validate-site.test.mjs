@@ -38,6 +38,16 @@ test('rejeita HTML gerado que não corresponde à fonte dos projetos', () => wit
   writeFileSync(file, readFileSync(file, 'utf8').replace('<h3>Portfólio profissional</h3>', '<h3>Texto desatualizado</h3>'));
   assert.throws(() => validateSite(root), /Projetos desatualizados/);
 }));
+test('rejeita símbolo do logo ausente no sprite SVG', () => withFixture((root) => {
+  const file = resolve(root, 'lib/img/brand-symbol.svg');
+  writeFileSync(file, readFileSync(file, 'utf8').replace('id="monogram"', 'id="outro"'));
+  assert.throws(() => validateSite(root), /#monogram ausente/);
+}));
+test('rejeita SVG com comentário inválido (contém "--")', () => withFixture((root) => {
+  const file = resolve(root, 'lib/img/brand-symbol.svg');
+  writeFileSync(file, readFileSync(file, 'utf8').replace('<symbol', '<!-- cor via --brand-tile --><symbol'));
+  assert.throws(() => validateSite(root), /Comentário inválido/);
+}));
 test('escapa conteúdo textual dos projetos antes de gerar HTML', () => {
   const projects = readProjects();
   projects[0].title = '<script>alert("teste")</script>';
