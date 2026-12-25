@@ -16,6 +16,18 @@ export function validateSite(root = ".") {
     if (relative(root, target).startsWith("..") || !existsSync(target)) {
       throw new Error(`Referência local inválida em ${relative(root, source)}: ${reference}`);
     }
+    // <use href="arquivo.svg#id">: o id precisa existir e o SVG precisa ser XML válido
+    // (comentário com "--" invalida o arquivo e o símbolo some sem erro no navegador).
+    const fragment = reference.split("#")[1];
+    if (target.endsWith(".svg")) {
+      const svg = readFileSync(target, "utf8");
+      for (const comment of svg.matchAll(/<!--([\s\S]*?)-->/g)) {
+        if (comment[1].includes("--")) throw new Error(`Comentário inválido (contém "--") em ${relative(root, target)}`);
+      }
+      if (fragment && !svg.includes(`id="${fragment}"`)) {
+        throw new Error(`Símbolo #${fragment} ausente em ${relative(root, target)} (referenciado em ${relative(root, source)})`);
+      }
+    }
   };
   for (const file of readdirSync(root).filter((file) => file.endsWith(".html"))) {
     const source = resolve(root, file);

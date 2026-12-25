@@ -85,8 +85,9 @@ section[id] { scroll-margin-top: 100px; }
 .nav { min-height: 90px; display: flex; align-items: center; gap: 24px; }
 .brand { display: inline-flex; align-items: center; gap: 12px; min-width: 0; }
 .nav .brand { margin-right: auto; }
-.brand__monogram { --brand-accent: var(--blue); display: flex; align-items: center; padding-right: 14px; border-right: 1px solid var(--line); }
-.brand__symbol { display: block; width: 58px; height: 34px; overflow: visible; }
+/* Símbolo: ladrilho na cor do texto com o prompt na cor do fundo, então inverte junto com o tema. */
+.brand__monogram { --brand-tile: var(--ink); --brand-glyph: var(--paper); --brand-accent: #2456cf; display: flex; align-items: center; flex: 0 0 auto; }
+.brand__symbol { display: block; width: 40px; height: 40px; }
 .brand__text { display: grid; gap: 6px; line-height: 1.15; }
 .brand__text strong { font-family: 'Manrope', sans-serif; font-size: 16px; letter-spacing: -.025em; }
 .brand__text small { color: var(--muted); font-size: 10px; letter-spacing: .025em; }
@@ -237,7 +238,7 @@ section[id] { scroll-margin-top: 100px; }
 .cta__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; }
 .footer { padding-block: 56px 24px; background: #101c30; color: #fff; }
 .footer__top { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; padding-bottom: 32px; }
-.footer .brand__monogram { --brand-accent: #87aaff; border-color: #ffffff30; }
+.footer .brand__monogram { --brand-tile: #e8eef9; --brand-glyph: #101c30; }
 .footer .brand__text small { color: #a1afc3; }
 .footer__brand p { margin: 16px 0 18px; max-width: 34ch; color: #a1afc3; font-size: 12px; }
 .footer__social { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -308,8 +309,7 @@ section[id] { scroll-margin-top: 100px; }
 @media (max-width: 560px) {
   .container { width: calc(100% - 36px); }
   .brand { gap: 9px; }
-  .brand__monogram { padding-right: 10px; }
-  .brand__symbol { width: 48px; height: 29px; }
+  .brand__symbol { width: 34px; height: 34px; }
   .brand__text strong { font-size: 14px; }
   .brand__text small { display: none; }
   .hero .eyebrow { font-size: 8px; letter-spacing: .08em; margin-bottom: 20px; }

@@ -1,7 +1,7 @@
 <p align="left">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-dark.png">
-    <img src="docs/images/logo-light.png" alt="Logo cm. — Caio Martin, Analista de Cloud e Segurança" width="238">
+    <img src="docs/images/logo-light.png" alt="Logo caiomartin.dev" width="238">
   </picture>
 </p>
 

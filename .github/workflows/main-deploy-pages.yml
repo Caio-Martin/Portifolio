@@ -10,18 +10,21 @@ permissions:
   pages: write
   id-token: write
 
+# Um deploy por vez, sem cancelar o que ja esta rodando (recomendacao do GitHub para
+# Pages): cancelar no meio pode deixar a publicacao pela metade; o push seguinte espera.
 concurrency:
   group: github-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -33,6 +36,10 @@ jobs:
         run: npm run test:static
       - name: Build and validate publication artifact
         run: npm run build
+      - name: Marcar a versao publicada
+        # O smoke de producao usa este arquivo para saber que o endereco publico ja
+        # serve este commit, e nao a versao anterior (que tambem responde HTTP 200).
+        run: printf '%s\n' "$GITHUB_SHA" > dist/versao.txt
       - name: Test publication artifact before deploy
         uses: cypress-io/github-action@v7
         with:
@@ -43,7 +50,7 @@ jobs:
           browser: chrome
           config: baseUrl=http://127.0.0.1:4174
       - name: Save validated artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: validated-site
           path: dist/
@@ -52,60 +59,62 @@ jobs:
   deploy:
     needs: validate
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    outputs:
-      page_url: ${{ steps.deployment.outputs.page_url }}
+      # page_url vem http:// (https_enforced=false: o cert da origem esta vencido e a
+      # Cloudflare termina o TLS). O link do ambiente aponta para o endereco real.
+      url: https://caiomartin.dev/
     steps:
       - name: Download validated artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: validated-site
           path: dist
       - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./dist
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
   smoke-test-production:
     needs: deploy
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     env:
-      # O GitHub devolve page_url com http:// (https_enforced=false: o cert da origem
-      # esta vencido). .dev e HSTS preload: com baseUrl http o Chrome do Cypress forca
-      # https no runner (/__/) e entra em ERR_TOO_MANY_REDIRECTS. Testa sempre o https publico.
+      # Sempre o https publico (Cloudflare, SSL Full; o cert da origem vence e nao
+      # renova). page_url vem http e .dev e HSTS preload: com baseUrl http o Chrome do
+      # Cypress forca https no runner (/__/) e entra em ERR_TOO_MANY_REDIRECTS.
       CYPRESS_BASE_URL: https://caiomartin.dev/
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
       - name: Install dependencies
         run: npm ci
-      - name: Conferir o endereco publico (Cloudflare)
-        # O site fica atras do proxy da Cloudflare com SSL "Full": o certificado do
-        # GitHub Pages na origem vence e nao renova (bad_authz), entao a conferencia
-        # usa o endereco publico, igual ao visitante, e nao a origem direto.
+      - name: Esperar este commit no endereco publico
+        # So HTTP 200 nao basta: a versao anterior tambem responde 200. Confere o
+        # versao.txt (query unica, sem cache) ate ele trazer este commit.
         run: |
-          curl -sS -o /dev/null -w "publico: HTTP %{http_code} via %{remote_ip}\n" "https://caiomartin.dev/"
-      - name: Wait for deployed endpoint
-        run: |
-          for i in 1 2 3 4 5 6; do
-            if curl -fsSL "${CYPRESS_BASE_URL}" > /dev/null; then
+          for i in $(seq 1 18); do
+            resposta=$(curl -sS -w '\nHTTP %{http_code} via %{remote_ip}' "${CYPRESS_BASE_URL}versao.txt?run=${GITHUB_RUN_ID}-${i}" || true)
+            echo "tentativa ${i}: $(printf '%s' "$resposta" | tail -n1), versao: $(printf '%s' "$resposta" | head -n1 | cut -c1-40)"
+            if [ "$(printf '%s' "$resposta" | head -n1)" = "$GITHUB_SHA" ]; then
+              echo "O endereco publico ja serve ${GITHUB_SHA}."
               exit 0
             fi
             sleep 10
           done
-          echo "Endpoint did not become available in time."
+          echo "::error::O endereco publico nao passou a servir ${GITHUB_SHA} em 3 minutos."
           exit 1
       - name: Run Cypress against deployed site
-        run: npm run cypress:live
+        # Chrome, igual ao teste do artefato (o Electron padrao esta depreciado no Cypress).
+        run: npm run cypress:live -- --browser chrome

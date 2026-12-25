@@ -2,7 +2,7 @@ const pages = ['index.html', 'portfolio.html', 'projeto-portfolio.html', 'projet
 
 describe('navegação, portfólio e recursos publicados', () => {
   it('publica todos os scripts e estilos necessários', () => {
-    for (const file of ['theme.js', 'script.js', 'styles.css', 'favicon.ico', 'robots.txt', 'sitemap.xml']) {
+    for (const file of ['theme.js', 'script.js', 'styles.css', 'favicon.ico', 'apple-touch-icon.png', 'lib/img/favicon.svg', 'lib/img/favicon.png', 'lib/img/brand-symbol.svg', 'robots.txt', 'sitemap.xml']) {
       cy.request(`/${file}`).its('status').should('eq', 200);
     }
   });
